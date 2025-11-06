@@ -1,0 +1,17 @@
+inputs:
+  files:
+    - data/chocolate_consumption.csv
+    - data/happiness_score.csv
+    - chocolate_happiness_analysis.ipynb
+workflow:
+  type: serial
+  specification:
+    steps:
+      - environment: "quay.io/jupyter/scipy-notebook:notebook-7.2.2"
+        commands:
+          - mkdir results && jupyter execute chocolate_happiness_analysis.ipynb
+outputs:
+  files:
+    - results/chocolate_consumption_by_country.png
+    - results/happines_score_by_country.png
+    - results/chocolate_happiness_correlation.png
